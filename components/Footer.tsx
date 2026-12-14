@@ -20,6 +20,8 @@ export default function Footer() {
             ["/projects", "Work"],
             ["/skills", "Expertise"],
             ["/experience", "Experience"],
+            ["/inside", "Inside"],
+            ["/research", "Research"],
             ["/blog", "Journal"],
             ["/clients", "Clients"],
             ["/achievements", "Achievements"],

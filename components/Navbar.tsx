@@ -9,6 +9,8 @@ const links = [
   ["/projects", "Work"],
   ["/skills", "Expertise"],
   ["/experience", "Experience"],
+  ["/inside", "Inside"],
+  ["/research", "Research"],
   ["/blog", "Journal"],
 ];
 const more = [

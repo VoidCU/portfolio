@@ -12,6 +12,7 @@ const coverArt: Record<string, string> = {
   "PRESENT POSITION": "cover-now",
   "GEAR MANIFEST": "story-workshop",
   TRANSMISSION: "cover-contact",
+  RESEARCH: "research-cover",
 };
 const titles: Record<string, string> = {
   ORIGIN: "The person behind the pixels.",
@@ -25,6 +26,7 @@ const titles: Record<string, string> = {
   "PRESENT POSITION": "Here. Now. Next.",
   "GEAR MANIFEST": "Tools of the trade.",
   TRANSMISSION: "Let’s make it happen.",
+  RESEARCH: "Patterns worth understanding.",
 };
 export default function VolumePlate({
   volume,

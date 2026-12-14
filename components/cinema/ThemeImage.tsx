@@ -38,6 +38,9 @@ const paired = new Set([
   "cover-notes",
   "cover-now",
   "cover-contact",
+  "research-cover",
+  "research-devanagari",
+  "research-voices",
 ]);
 export default function ThemeImage({ src, alt, ...props }: ImageProps) {
   const daylight = useDaylight();

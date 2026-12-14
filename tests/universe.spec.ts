@@ -7,7 +7,7 @@ test("day artwork persists and removed lighting stays absent", async ({
   await expect(page.locator('.ambient-switch')).toHaveCount(0);
   await page.evaluate(() => {
     (
-      window as Window & { __voidcuToggleTheme: () => void }
+      window as unknown as Window & { __voidcuToggleTheme: () => void }
     ).__voidcuToggleTheme();
   });
   await expect(page.locator(".hero-landscape img")).toHaveAttribute(

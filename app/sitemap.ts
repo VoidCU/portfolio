@@ -6,6 +6,8 @@ const UPDATED = new Date('2025-06-09');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
+    { url: `${BASE}/research`, lastModified: new Date("2026-09-16"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/inside`, lastModified: new Date('2026-09-16'), changeFrequency: 'monthly', priority: 0.8 },
     { url: BASE,                   lastModified: UPDATED, changeFrequency: 'monthly', priority: 1.0 },
     { url: `${BASE}/about`,        lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/projects`,     lastModified: UPDATED, changeFrequency: 'monthly', priority: 0.9 },
