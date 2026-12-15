@@ -11,6 +11,7 @@ import { Scramble } from '@/components/fx/Scramble';
 import { useKtmTime, useReducedMotionSafe } from '@/components/fx/hooks';
 
 const channels = [
+  { label: 'Phone', value: profile.contacts.phone, href: `tel:${profile.contacts.phone.replace(/\s/g, '')}` },
   { label: 'GitHub', value: '@VoidCU', href: profile.contacts.github },
   { label: 'LinkedIn', value: 'saroj-prasad-mainali', href: profile.contacts.linkedin },
   { label: 'LeetCode', value: '@VoidCU', href: profile.contacts.leetcode },

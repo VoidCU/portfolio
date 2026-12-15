@@ -7,24 +7,24 @@ import { LineMask } from '@/components/fx/LineMask';
 import { Reveal } from '@/components/fx/Reveal';
 
 /* Field-log snapshot — single source for the survey date (metadata + plate). */
-const SURVEYED = 'June 2026';
+const SURVEYED = 'December 2026';
 const SURVEY_YEAR = SURVEYED.split(' ')[1];
-const LOG_STAMP = '2026.06';
+const LOG_STAMP = '2026.12';
 
 export const metadata: Metadata = {
   title: 'Now — What Saroj Prasad Mainali Is Working On',
   description:
-    `Saroj Prasad Mainali's /now page: Leading engineering at Neuron Nest, building AI photo-culling at KS Photography, learning LLM fine-tuning and Kubernetes Istio. Updated ${SURVEYED} from Kathmandu.`,
+    `Saroj Prasad Mainali's /now page: building with AgrimAI, leading development at Neuron Nest, co-founding AuctionMandu and GenZ Link, and computer vision for Chitwan National Park at Kairos Technologies. Updated ${SURVEYED} from Kathmandu.`,
   keywords: [
     'Saroj Prasad Mainali now', `VoidCU current work ${SURVEY_YEAR}`, 'Neuron Nest lead developer',
-    'KS Photography AI pipeline', 'LLM fine-tuning Nepal', 'Kubernetes Istio learning',
+    'AgrimAI', 'Kairos Technologies Chitwan', 'AgenticView',
     'Genzlink and Auctionmandu', 'Nepal developer now page', 'what saroj is doing',
     'developer now page Kathmandu', 'now page Nepal',
   ],
   authors: [{ name: 'Saroj Prasad Mainali', url: 'https://voidcu.com' }],
   openGraph: {
     title: 'Now — Saroj Prasad Mainali (VoidCU)',
-    description: `What I am working on right now: Neuron Nest LMS, AI photo pipeline, LLM fine-tuning, Genzlink and Auctionmandu. ${SURVEYED} from Kathmandu.`,
+    description: `What I am working on right now: AgrimAI, Neuron Nest, Auctionmandu, Genzlink and Kairos Technologies. ${SURVEYED} from Kathmandu.`,
     type: 'website',
     url: 'https://voidcu.com/now',
     siteName: 'Saroj Prasad Mainali',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Now — Saroj Prasad Mainali (VoidCU)',
-    description: `Leading engineering at Neuron Nest, building AI photo pipelines, learning LLM fine-tuning. Kathmandu, ${SURVEYED}.`,
+    description: `AgrimAI, Neuron Nest, Auctionmandu, Genzlink and Kairos Technologies. Kathmandu, ${SURVEYED}.`,
     creator: '@VoidCU',
     images: ['/assets/art/saroj-editorial.webp'],
   },
@@ -53,22 +53,23 @@ const fieldLog = [
   {
     label: 'WORK',
     entries: [
-      'Leading engineering at Neuron Nest. Building out the LMS module. We have schools onboarding now, which means real users hitting real bugs.',
-      'Technical Head at KS Photography Station. Finishing an AI photo-culling pipeline that reduces post-production time significantly for wedding photography workflows.',
-      'One active freelance client. EdTech migrations. Data cleanup is 60% of the work, which nobody mentions in the proposal.',
+      'Building with AgrimAI. Agrim E-Sign, the Check-in (Hajiri) attendance app, and client platforms like the Nepal Football League site and its official fantasy game.',
+      'Lead Developer at Neuron Nest. The college ERP for a Sydney higher-education provider is in production, so most days are real staff and students finding real edge cases.',
+      'Co-founder at AuctionMandu and GenZ Link. Auctions from Nepali banks on one map, and a map-first app for jobs, rooms and vehicles nearby.',
+      'Co-founder and CTO at Kairos Technologies. Tiger re-identification and vehicle tracking for Chitwan National Park. Honest evaluation matters more than a headline accuracy number.',
     ],
   },
   {
     label: 'LEARNING',
     entries: [
-      'Going deeper into LLM fine-tuning. Specifically LoRA and QLoRA approaches that are viable without massive compute budgets.',
-      'Kubernetes advanced patterns. Service meshes, specifically Istio. More complex than I expected.',
+      'Agentic tooling. Building AgenticView, an open-source 3D office where AI coding agents split and hand off work.',
+      'Native mobile edges: Bluetooth beacons, geofencing and offline-first sync that has to work on cheap phones.',
     ],
   },
   {
     label: 'PERSONAL PROJECTS',
     entries: [
-      'Genzlink connects people with nearby listings; Auctionmandu brings Nepal’s bank auctions into a searchable web and mobile experience.',
+      'AgenticView, a Claude Code plugin with a browser-based office for coding agents.',
       'This portfolio. It has been rebuilt more times than I want to admit.',
     ],
   },

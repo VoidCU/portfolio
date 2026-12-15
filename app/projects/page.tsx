@@ -10,7 +10,7 @@ import ProjectsView from './ProjectsView';
 export const metadata: Metadata = {
   title: 'Projects — SaaS, AI Research & Civic Tech from Nepal',
   description:
-    'Saroj Prasad Mainali\'s projects: Devanagari OCR at 99.98% accuracy, Amarnepal civic data platform, Genzlink mobile discovery app, Auctionmandu bank auction platform, Project Lakhey donor system, and Perceparator audio separation. 200+ projects.',
+    'Saroj Prasad Mainali\'s projects: Devanagari OCR at 99.98% accuracy, Amarnepal civic data platform, Genzlink mobile discovery app, Auctionmandu bank auction platform, Chitwan National Park tiger and vehicle AI, Nepal Football League, Expogenius, Project Lakhey donor system, and Perceparator audio separation. 200+ projects.',
   keywords: [
     'Saroj Prasad Mainali projects', 'Nepal software projects', 'Devanagari OCR Nepal',
     'Amarnepal civic tech', 'Genzlink mobile app', 'Project Lakhey NGO', 'Perceparator audio separation',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Projects — Saroj Prasad Mainali (VoidCU)',
-    description: 'Devanagari OCR, Auctionmandu, Genzlink, Amarnepal, Project Lakhey, and more. Real products from a Nepal-based engineer.',
+    description: 'Auctionmandu, Genzlink, Chitwan National Park AI, Nepal Football League, Expogenius, Devanagari OCR and more. Real products from a Nepal-based engineer.',
     creator: '@VoidCU',
     images: ['/assets/art/saroj-editorial.webp'],
   },
