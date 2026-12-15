@@ -22,12 +22,15 @@ test("homepage art, navigation and project destinations are available", async ({
   await page.getByRole("link", { name: /Explore my work/ }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect(
-    page.getByRole("heading", { name: "Amarnepal", exact: true }),
+    page.getByRole("heading", { name: "Auctionmandu", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".project-01 .project-art")).toHaveAttribute(
+  await expect(page.locator(".project-06 .project-art")).toHaveAttribute(
     "href",
-    "https://amarnepal.com",
+    "https://auctionmandu.com/",
   );
+  await expect(
+    page.getByRole("heading", { name: "Chitwan Tiger & Vehicle AI", exact: true }),
+  ).toBeVisible();
   await expect
     .poll(() =>
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -97,14 +100,17 @@ test("project filters show the right work", async ({ page }) => {
   await page
     .getByRole("button", { name: "AI & Research", exact: true })
     .click();
-  await expect(page.locator(".cinema-project")).toHaveCount(2);
+  await expect(page.locator(".cinema-project")).toHaveCount(3);
   await expect(
     page.getByRole("heading", { name: "Devanagari OCR", exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Chitwan Tiger & Vehicle AI", exact: true }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Platforms", exact: true }).click();
-  await expect(page.locator(".cinema-project")).toHaveCount(4);
+  await expect(page.locator(".cinema-project")).toHaveCount(8);
   await page.getByRole("button", { name: "All work", exact: true }).click();
-  await expect(page.locator(".cinema-project")).toHaveCount(6);
+  await expect(page.locator(".cinema-project")).toHaveCount(11);
 });
 
 test("contact validates inputs and handles responses without sending email", async ({
@@ -193,7 +199,8 @@ test("all existing pages retain content without horizontal overflow", async ({
 });
 
 test('the signal desk supports keyboard navigation without a 3D canvas', async ({page})=>{
-  await page.goto('/skills');
+  await page.goto('/');
+  await page.locator('.signal-desk').scrollIntoViewIfNeeded();
   await page.getByRole('tab',{name:/Interface/}).click();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('tab',{name:/Systems/})).toBeFocused();
@@ -202,4 +209,22 @@ test('the signal desk supports keyboard navigation without a 3D canvas', async (
   await expect(page.getByRole('tab',{name:/Craft/})).toBeFocused();
   await expect(page.locator('.desk-description h3')).toHaveText('Notice the details.');
   await expect(page.locator('canvas,.ambient-switch')).toHaveCount(0);
+});
+
+test("the stack orbit traces each product through the stack by keyboard", async ({ page }) => {
+  await page.goto("/skills");
+  const tab = (name: RegExp) => page.getByRole("tab", { name });
+  await tab(/AuctionMandu/).click();
+  await expect(tab(/AuctionMandu/)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".so-node.on")).toHaveCount(13);
+  await page.keyboard.press("ArrowRight");
+  await expect(tab(/Chitwan/)).toBeFocused();
+  await expect(tab(/Chitwan/)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".so-detail h3")).toHaveText("Chitwan Tiger & Vehicle AI");
+  await expect(page.locator(".so-node.on")).toHaveCount(8);
+  await page.keyboard.press("End");
+  await expect(tab(/AgenticView/)).toBeFocused();
+  await expect(page.locator(".so-detail a")).toHaveAttribute("href", "https://github.com/VoidCU/agenticView");
+  await page.keyboard.press("Home");
+  await expect(tab(/AuctionMandu/)).toBeFocused();
 });

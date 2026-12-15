@@ -18,6 +18,12 @@ export function useDaylight() {
   );
 }
 const paired = new Set([
+  "project-chitwan",
+  "project-erp",
+  "project-nfl",
+  "project-expogenius",
+  "project-checkin",
+  "project-lakhey",
   "saroj-opening",
   "saroj-editorial",
   "story-origin",

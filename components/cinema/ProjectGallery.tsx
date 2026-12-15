@@ -207,31 +207,31 @@ function ProjectArtwork({ index }: { index: string }) {
     );
   const scenes: Record<string, { image: string; label: string }> = {
     "03": {
-      image: "story-horizon",
-      label: "COMMUNITY & IMPACT / EDITORIAL ART",
+      image: "project-lakhey",
+      label: "COMMUNITY & IMPACT / KATHMANDU",
     },
     "05": {
       image: "audio-material",
       label: "AUDIO INTELLIGENCE / EDITORIAL ART",
     },
     "07": {
-      image: "orbital-himalaya",
+      image: "project-chitwan",
       label: "CONSERVATION AI / CHITWAN NATIONAL PARK",
     },
     "08": {
-      image: "cover-systems",
+      image: "project-erp",
       label: "EDUCATION SYSTEMS / SYDNEY",
     },
     "09": {
-      image: "cover-collaboration",
+      image: "project-nfl",
       label: "SPORT & FANTASY / NEPAL",
     },
     "10": {
-      image: "cover-journey",
+      image: "project-expogenius",
       label: "TRADE FAIRS / DENMARK – NORWAY",
     },
     "11": {
-      image: "journal-time",
+      image: "project-checkin",
       label: "ATTENDANCE / iOS + ANDROID",
     },
   };

@@ -4,7 +4,7 @@ import { useReducedMotionSafe } from "@/components/fx/hooks";
 import { useState } from "react";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/fx/Reveal";
-import SignalDesk from "@/components/cinema/SignalDesk";
+import StackOrbit from "@/components/cinema/StackOrbit";
 export default function SkillsView() {
   const reduced = useReducedMotionSafe();
   const [paused, setPaused] = useState(false);
@@ -21,23 +21,22 @@ export default function SkillsView() {
             to production.
           </h2>
           <p>
-            I work across the stack, connecting thoughtful interfaces, reliable
-            systems, and intelligent tools.
+            Five layers, one builder. Pick a product to see the exact tools it
+            runs on, from the interface people touch down to the infrastructure
+            that keeps it up.
           </p>
           <Link href="/projects" className="cinema-text-link">
             See it in practice ↗
           </Link>
         </div>
         <div>
-          <div className="desk-on-skills">
-            <SignalDesk paused={paused || !!reduced} />
-          </div>
+          <StackOrbit paused={paused || !!reduced} />
           <button
             className="cinema-text-link"
             aria-pressed={paused}
             onClick={() => setPaused(!paused)}
           >
-            {paused ? "Resume diagram motion" : "Pause diagram motion"}{" "}
+            {paused ? "Resume the orbit" : "Pause the orbit"}{" "}
             {paused ? "▶" : "Ⅱ"}
           </button>
         </div>

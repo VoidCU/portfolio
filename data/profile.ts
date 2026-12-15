@@ -88,49 +88,28 @@ export const profile = {
   ],
   skills: [
     {
-      category: "Frontend & UI",
-      items: [
-        "React",
-        "Next.js",
-        "Flutter",
-        "Tailwind CSS",
-        "Figma",
-        "Framer Motion",
-      ],
+      category: "Frontend & Mobile",
+      items: ["Next.js", "React", "React Native / Expo", "Tailwind CSS", "Framer Motion", "three.js"],
     },
     {
       category: "Backend & APIs",
-      items: ["FastAPI", "NestJS", "Django", "Laravel", "Node.js", "GraphQL"],
+      items: ["NestJS", "FastAPI", "Django", "Fastify / Express", "WebSockets", "Auth, RBAC & SSO"],
     },
     {
-      category: "AI & Data",
-      items: [
-        "TensorFlow",
-        "PyTorch",
-        "PySpark",
-        "scikit-learn",
-        "HuggingFace",
-        "NLP",
-      ],
+      category: "AI & Computer Vision",
+      items: ["PyTorch", "YOLO", "OpenVINO", "OpenCV & OCR", "TensorFlow", "HuggingFace"],
     },
     {
-      category: "DevOps & Cloud",
-      items: [
-        "Docker",
-        "Kubernetes",
-        "GitHub Actions",
-        "Vercel",
-        "AWS",
-        "CI/CD",
-      ],
+      category: "Data & DevOps",
+      items: ["PostgreSQL", "Redis", "Docker", "Kubernetes", "GitHub Actions", "Vercel / Railway"],
     },
     {
       category: "Languages",
-      items: ["Python", "TypeScript", "JavaScript", "C/C++", "SQL", "Dart"],
+      items: ["TypeScript", "Python", "SQL", "C/C++", "Dart", "Bash"],
     },
     {
-      category: "Design & Tools",
-      items: ["Figma", "Blender", "Photoshop", "Illustrator", "Git", "Linux"],
+      category: "Design & Craft",
+      items: ["Figma", "Blender", "Photoshop", "Illustrator", "After Effects", "Git"],
     },
   ],
   timeline: [

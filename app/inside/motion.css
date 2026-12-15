@@ -102,7 +102,7 @@
   height: 330svh;
 }
 .mc-build-shot {
-  height: 390svh;
+  height: 520svh;
 }
 .mc-signal-shot {
   height: 220svh;
@@ -924,5 +924,157 @@
         transparent 70%,
         #06151a66
       );
+  }
+}
+
+/* ── 04 founders + 05 Chitwan ─────────────────────────────────────── */
+.mc-founders-shot {
+  height: 300svh;
+}
+.mc-chitwan-shot {
+  height: 300svh;
+}
+.mc-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* The image plane keeps the art's 3:2 ratio and covers the viewport, so
+   overlays positioned in % stay locked to what is drawn. */
+.mc-plate-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 150svh);
+  height: max(66.667vw, 100svh);
+  transform: translate(-50%, -50%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.mc-founders-copy,
+.mc-chitwan-copy {
+  position: absolute;
+  left: 7%;
+  top: 22%;
+  width: min(560px, 60%);
+}
+.mc-chitwan-copy {
+  top: auto;
+  bottom: 14%;
+  left: auto;
+  right: 6%;
+  width: min(500px, 44%);
+  padding: 28px 30px;
+  background: #06151acc;
+  border: 1px solid #e8d6b733;
+  backdrop-filter: blur(4px);
+}
+.mc-founders-copy h2,
+.mc-chitwan-copy h2 {
+  font-size: clamp(42px, 5vw, 80px);
+}
+.mc-founders-copy h2 em,
+.mc-chitwan-copy h2 em {
+  color: #f2a36f;
+}
+.mc-founders-copy > p:not(.mc-eyebrow),
+.mc-chitwan-copy > p:not(.mc-eyebrow) {
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 22px 0 0;
+  max-width: 440px;
+}
+.mc-ventures {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  max-width: 420px;
+}
+.mc-ventures li {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e8d6b740;
+  font-size: 16px;
+  color: #f1e5c7;
+}
+.mc-ventures li span {
+  order: 2;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #f2c299;
+  align-self: center;
+}
+.mc-detect {
+  position: absolute;
+  left: 19.5%;
+  top: 43%;
+  width: 19%;
+  height: 33%;
+  border: 2px solid #f2a36f;
+  box-shadow:
+    0 0 0 1px #06151a88,
+    0 0 24px #f2a36f55;
+}
+.mc-detect::before,
+.mc-detect::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #f1e5c7;
+}
+.mc-detect::before {
+  top: -6px;
+  left: -6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.mc-detect::after {
+  right: -6px;
+  bottom: -6px;
+  border-left: 0;
+  border-top: 0;
+}
+.mc-detect span {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  background: #f2a36f;
+  color: #10212a;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .mc-founders-copy,
+  .mc-chitwan-copy {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: auto;
+    bottom: 12%;
+  }
+  .mc-founders-copy {
+    bottom: 10%;
+  }
+  .mc-chitwan-copy {
+    padding: 20px;
+  }
+  .mc-founders-copy > p:not(.mc-eyebrow),
+  .mc-chitwan-copy > p:not(.mc-eyebrow) {
+    font-size: 13px;
+  }
+  .mc-ventures li {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .mc-detect span {
+    font-size: 8px;
   }
 }

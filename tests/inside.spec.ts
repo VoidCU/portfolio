@@ -92,7 +92,7 @@ test("reduced-motion preference keeps the single story with no toggle", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/inside");
-  await expect(page.locator(".mc-shot")).toHaveCount(4);
+  await expect(page.locator(".mc-shot")).toHaveCount(6);
   await expect(page.locator(".mc-still-story")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /motion/i })).toHaveCount(0);
   await page.getByRole("link", { name: "Exit ↗", exact: true }).click();

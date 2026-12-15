@@ -251,23 +251,40 @@ const works = [
     tag: "01 / MARKETPLACES",
     text: "An idea becomes a place for people to trade.",
     url: "https://auctionmandu.com/",
-    image: "auctionmandu-web.webp",
+    image: "/assets/projects/auctionmandu-web.webp",
   },
   {
     name: "Genzlink",
     tag: "02 / CONNECTIONS",
     text: "An idea becomes something you carry with you.",
     url: "https://www.genzlinkapp.com/",
-    image: "genzlink-app.webp",
+    image: "/assets/projects/genzlink-app.webp",
+  },
+  {
+    name: "Chitwan AI",
+    tag: "03 / CONSERVATION",
+    text: "An idea learns to recognise a tiger by its stripes.",
+    url: "/projects",
+    image: "/assets/art/project-chitwan.webp",
+  },
+  {
+    name: "Nepal Football League",
+    tag: "04 / THE GAME",
+    text: "An idea puts a whole league in your pocket.",
+    url: "https://nfl.com.np",
+    image: "/assets/art/project-nfl.webp",
   },
   {
     name: "Amarnepal",
-    tag: "03 / HOME",
+    tag: "05 / HOME",
     text: "An idea becomes a way to explore Nepal.",
     url: "https://amarnepal.com",
-    image: "amarnepal-web.webp",
+    image: "/assets/projects/amarnepal-web.webp",
   },
 ];
+/* Window timing scales with the number of windows so the shot keeps its rhythm. */
+const STEP = 0.8 / works.length;
+const K = STEP / 0.26;
 function FallingWindow({
   index,
   p,
@@ -275,25 +292,25 @@ function FallingWindow({
   index: number;
   p: MotionValue<number>;
 }) {
-  const start = index * 0.26;
+  const start = index * STEP;
   const y = useTransform(
     p,
-    [start, start + 0.15, start + 0.31, start + 0.43],
+    [start, start + 0.15 * K, start + 0.31 * K, start + 0.43 * K],
     ["120vh", "0vh", "-2vh", "-125vh"],
   );
   const rotate = useTransform(
     p,
-    [start, start + 0.18, start + 0.43],
+    [start, start + 0.18 * K, start + 0.43 * K],
     [index % 2 ? 12 : -12, index % 2 ? -2 : 2, index % 2 ? -8 : 8],
   );
   const opacity = useTransform(
     p,
-    [start, start + 0.08, start + 0.34, start + 0.43],
+    [start, start + 0.08 * K, start + 0.34 * K, start + 0.43 * K],
     [0, 1, 1, 0],
   );
   const [visible, setVisible] = useState(false);
   useMotionValueEvent(p, "change", (v) => {
-    const next = v >= start + 0.08 && v <= start + 0.34;
+    const next = v >= start + 0.08 * K && v <= start + 0.34 * K;
     setVisible((old) => (old === next ? old : next));
   });
   const w = works[index];
@@ -311,7 +328,7 @@ function FallingWindow({
       </div>
       <div
         className="mc-project-image"
-        style={{ backgroundImage: `url('/assets/projects/${w.image}')` }}
+        style={{ backgroundImage: `url('${w.image}')` }}
         role="img"
         aria-label={`${w.name} product screenshot`}
       />
@@ -322,7 +339,7 @@ function FallingWindow({
         </div>
         <a
           href={w.url}
-          target="_blank"
+          target={w.url.startsWith("http") ? "_blank" : undefined}
           rel="noreferrer"
           aria-label={`Visit ${w.name}`}
         >
@@ -375,6 +392,121 @@ function BuildShot() {
     </section>
   );
 }
+const ventures = [
+  { name: "AuctionMandu", role: "CO-FOUNDER" },
+  { name: "GenZ Link", role: "CO-FOUNDER" },
+  { name: "Kairos Technologies", role: "CO-FOUNDER & CTO" },
+  { name: "AgrimAI", role: "ENGINEERING TEAM" },
+  { name: "Neuron Nest", role: "LEAD DEVELOPER" },
+];
+function VentureItem({
+  name,
+  role,
+  index,
+  p,
+}: {
+  name: string;
+  role: string;
+  index: number;
+  p: MotionValue<number>;
+}) {
+  const opacity = useTransform(p, [0.3 + index * 0.07, 0.38 + index * 0.07], [0, 1]);
+  const x = useTransform(p, [0.3 + index * 0.07, 0.38 + index * 0.07], [-24, 0]);
+  return (
+    <motion.li style={{ opacity, x }}>
+      <span>{role}</span>
+      {name}
+    </motion.li>
+  );
+}
+function FoundersShot() {
+  const { ref, p } = useShot();
+  const scale = useTransform(p, [0, 1], [1.16, 1]);
+  const x = useTransform(p, [0, 1], ["3%", "-3%"]);
+  const textOpacity = useTransform(p, [0.08, 0.28], [0, 1]);
+  const textY = useTransform(p, [0.08, 0.32], [70, 0]);
+  return (
+    <section
+      ref={ref}
+      className="mc-shot mc-founders-shot"
+      id="founders"
+      aria-label="Ideas become companies"
+    >
+      <div className="mc-camera">
+        <motion.div className="mc-plate" style={{ scale, x }} aria-hidden="true">
+          <div className="mc-plate-img" style={{ backgroundImage: "url('/assets/motion/studio.webp')" }} />
+        </motion.div>
+        <div className="mc-vignette" />
+        <motion.div className="mc-founders-copy" style={{ opacity: textOpacity, y: textY }}>
+          <p className="mc-eyebrow">04 / FROM PROJECTS TO COMPANIES</p>
+          <h2>
+            Some ideas
+            <br />
+            <em>needed a team.</em>
+          </h2>
+          <p>Late nights in Kathmandu turned into companies built with friends.</p>
+          <ul className="mc-ventures">
+            {ventures.map((v, i) => (
+              <VentureItem key={v.name} index={i} p={p} {...v} />
+            ))}
+          </ul>
+        </motion.div>
+        <span className="mc-scene-label">KATHMANDU / THE STUDIO, LATE</span>
+      </div>
+    </section>
+  );
+}
+function ChitwanShot() {
+  const { ref, p } = useShot();
+  const scale = useTransform(p, [0, 1], [1.22, 1.02]);
+  const y = useTransform(p, [0, 1], ["4%", "-2%"]);
+  const box = useTransform(p, [0.3, 0.42], [0, 1]);
+  const boxScale = useTransform(p, [0.3, 0.42], [1.35, 1]);
+  const textOpacity = useTransform(p, [0.42, 0.6], [0, 1]);
+  const textY = useTransform(p, [0.42, 0.62], [60, 0]);
+  return (
+    <section
+      ref={ref}
+      className="mc-shot mc-chitwan-shot"
+      id="chitwan"
+      aria-label="AI for Chitwan National Park"
+    >
+      <div className="mc-camera">
+        <motion.div className="mc-plate" style={{ scale, y }}>
+          <div
+            className="mc-plate-img"
+            style={{ backgroundImage: "url('/assets/motion/chitwan.webp')" }}
+            role="img"
+            aria-label="A tiger steps onto a moonlit forest trail in Chitwan while a camera trap on a tree watches"
+          >
+            <motion.div
+              className="mc-detect"
+              style={{ opacity: box, scale: boxScale }}
+              aria-hidden="true"
+            >
+              <span>TIGER · STRIPE MATCH</span>
+            </motion.div>
+          </div>
+        </motion.div>
+        <div className="mc-vignette" />
+        <motion.div className="mc-chitwan-copy" style={{ opacity: textOpacity, y: textY }}>
+          <p className="mc-eyebrow">05 / CHITWAN NATIONAL PARK</p>
+          <h2>
+            Teaching cameras
+            <br />
+            <em>to know a tiger.</em>
+          </h2>
+          <p>
+            At Kairos Technologies we build computer vision for the park: camera
+            traps that recognise individual tigers by their stripes, and cameras
+            that track vehicles and read number plates.
+          </p>
+        </motion.div>
+        <span className="mc-scene-label">CHITWAN / KAIROS TECHNOLOGIES</span>
+      </div>
+    </section>
+  );
+}
 function HorizonShot() {
   const { ref, p } = useShot();
   const y = useTransform(p, [0, 1], ["12%", "-5%"]);
@@ -399,7 +531,7 @@ function HorizonShot() {
           <i>⌁</i>
         </div>
         <motion.div className="mc-ending" style={{ y: textY, opacity }}>
-          <p className="mc-eyebrow">04 / STILL OPENING WINDOWS</p>
+          <p className="mc-eyebrow">06 / STILL OPENING WINDOWS</p>
           <h2>
             Same curiosity.
             <br />
@@ -408,8 +540,8 @@ function HorizonShot() {
           <p>
             I’m Saroj Prasad Mainali. Online, VoidCU.
             <br />
-            From a low-spec laptop in class 5 to building products and exploring
-            AI. Still rooted in Nepal.
+            From a low-spec laptop in class 5 to co-founding companies and
+            building AI for Chitwan National Park. Still rooted in Nepal.
           </p>
           <a className="mc-contact" href="mailto:sarojprasadmainali@gmail.com">
             Let’s build what’s next <span>↗</span>
@@ -478,9 +610,11 @@ export default function MotionComic() {
       <WindowShot />
       <LaptopShot />
       <BuildShot />
+      <FoundersShot />
+      <ChitwanShot />
       <HorizonShot />
       <noscript>
-        <style>{`.mc-shot{height:auto!important}.mc-camera{position:relative!important;min-height:100vh}.mc-caption-position,.mc-ending,.mc-small-caption{opacity:1!important;transform:none!important}.mc-window-frame,.mc-terminal-window,.mc-project-window{display:none!important}.mc-opening{opacity:1!important}.mc-caption-position{position:relative;margin-top:60vh}.mc-progress-label{display:none}`}</style>
+        <style>{`.mc-shot{height:auto!important}.mc-camera{position:relative!important;min-height:100vh}.mc-caption-position,.mc-ending,.mc-small-caption,.mc-founders-copy,.mc-chitwan-copy{opacity:1!important;transform:none!important}.mc-window-frame,.mc-terminal-window,.mc-project-window{display:none!important}.mc-opening{opacity:1!important}.mc-caption-position{position:relative;margin-top:60vh}.mc-progress-label{display:none}`}</style>
         <p>
           My computer journey started in class 5 with a low-spec laptop.{" "}
           <a href="/projects">Explore my projects.</a>
