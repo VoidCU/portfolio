@@ -289,7 +289,7 @@ export default function CinemaHome() {
             <span>
               BUILDING ALONGSIDE
               <br />
-              <strong>10+ COMPANIES</strong>
+              <strong>30+ COMPANIES</strong>
             </span>
             <div>
               {profile.clients.slice(0, 5).map((client) => (

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     'Saroj Prasad Mainali clients', 'Nepal software clients', 'EdTech Nepal developer',
     'HealthTech Nepal', 'AgriTech Nepal', 'Nepal government software', 'finance software Nepal',
     'freelance developer Nepal clients', 'software consultant Nepal', 'VoidCU clients',
-    'Kathmandu software company', 'Nepal IT services', '19 companies Nepal developer',
+    'Kathmandu software company', 'Nepal IT services', '30+ companies Nepal developer',
   ],
   authors: [{ name: 'Saroj Prasad Mainali', url: 'https://voidcu.com' }],
   openGraph: {

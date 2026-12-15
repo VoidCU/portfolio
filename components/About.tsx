@@ -25,8 +25,10 @@ const MANIFESTO_PHRASES = [
   'hydrological models',
 ];
 const BODY_PHRASES = [
+  'AgrimAI',
   'Neuron Nest',
-  'Elytra Solutions',
+  'Kairos Technologies',
+  'computer vision for conservation',
   'dynamic RBAC systems',
   'transformer models',
   'real-time multi-channel inboxes',

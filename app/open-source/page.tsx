@@ -12,9 +12,9 @@ import { profile } from '@/data/profile';
 export const metadata: Metadata = {
   title: 'Open Source — 150+ Repositories, Devanagari OCR & LeetCode',
   description:
-    'Saroj Prasad Mainali\'s open-source work: 150+ repositories across web, AI and product work; selected public projects spanning web, AI, mobile, games, and research. Devanagari OCR at 99.98%, Perceparator audio separation. LeetCode problem solving.',
+    'Saroj Prasad Mainali\'s open-source work: 150+ repositories across web, AI and product work; selected public projects spanning web, AI, mobile, games, and research. AgenticView agent office, Devanagari OCR at 99.98%, Perceparator audio separation. LeetCode problem solving.',
   keywords: [
-    'open source Nepal developer', 'GitHub VoidCU', '80 repositories Nepal',
+    'open source Nepal developer', 'GitHub VoidCU', '150+ repositories Nepal', 'AgenticView Claude Code plugin',
     'Devanagari OCR open source', 'Perceparator PyTorch', 'Amarnepal open source',
     'LeetCode problem solving Nepal', '690 problems solved', 'Nepal open source developer',
     'Saroj Prasad Mainali GitHub', 'TensorFlow Nepal open source', 'VoidCU GitHub',
@@ -49,6 +49,13 @@ const jsonLd = {
 
 const highlights = [
   {
+    name: 'AgenticView',
+    desc: 'A gamified 3D office for AI coding agents, packaged as a Claude Code plugin. A manager agent splits the work and hands it to worker agents that edit real project files. Works with Claude, Codex, Copilot CLI and Gemini.',
+    tech: ['TypeScript', 'React 19', 'three.js', 'Claude Agent SDK', 'WebSockets'],
+    href: 'https://github.com/VoidCU/agenticView',
+    status: 'Active',
+  },
+  {
     name: 'Devanagari OCR',
     desc: 'CNN achieving 99.98% accuracy on handwritten Nepali character recognition. Paired with an Android draw-and-predict app.',
     tech: ['TensorFlow', 'Python', 'Android'],
@@ -74,7 +81,7 @@ const highlights = [
     desc: 'Complete NGO and donor management system with public donor wall, event calendar, and impact tracking.',
     tech: ['Next.js', 'Prisma', 'Cloudinary'],
     href: 'https://github.com/VoidCU/project-lakhey',
-    status: 'In Dev',
+    status: 'Live',
   },
 ];
 
@@ -236,7 +243,7 @@ export default function OpenSourcePage() {
               <Reveal
                 key={repo.name}
                 delay={Math.min(i * 0.06, 0.24)}
-                className="border-l border-t border-line-2"
+                className={`border-l border-t border-line-2${i === 0 ? ' md:col-span-2' : ''}`}
               >
                 <Link
                   href={repo.href}

@@ -9,17 +9,17 @@ import ExperienceView from './ExperienceView';
 export const metadata: Metadata = {
   title: 'Experience — Lead Developer, CTO & Freelance Engineer',
   description:
-    'Saroj Prasad Mainali\'s work history: Lead Developer at Neuron Nest, CTO at Elytra Solutions, Technical Head at KS Photography. 5+ years across SaaS, AI, mobile, and automation in Kathmandu, Nepal.',
+    'Saroj Prasad Mainali\'s work history: AgrimAI, Lead Developer at Neuron Nest, co-founder of AuctionMandu and GenZ Link, co-founder & CTO of Kairos Technologies, CTO at Elytra Solutions, Technical Head at KS Photography. 5+ years across SaaS, AI, mobile, and automation in Kathmandu, Nepal.',
   keywords: [
     'Saroj Prasad Mainali experience', 'Nepal software engineer career', 'Neuron Nest lead developer',
-    'Elytra Solutions CTO Nepal', 'KS Photography technical head', 'full-stack developer work history',
+    'Elytra Solutions CTO Nepal', 'KS Photography technical head', 'AuctionMandu co-founder', 'GenZ Link co-founder', 'Kairos Technologies CTO', 'AgrimAI engineer', 'full-stack developer work history',
     'CTO Nepal startup', 'freelance developer Kathmandu', 'SaaS developer Nepal experience',
     'AI developer Nepal career', 'VoidCU work history',
   ],
   authors: [{ name: 'Saroj Prasad Mainali', url: 'https://voidcu.com' }],
   openGraph: {
     title: 'Experience — Saroj Prasad Mainali (VoidCU)',
-    description: 'Lead Developer, CTO, Technical Head, and freelance consultant. 5+ years overlapping roles in Nepal\'s tech industry.',
+    description: 'Co-founder, CTO, Lead Developer, Technical Head, and freelance consultant. 5+ years overlapping roles in Nepal\'s tech industry.',
     type: 'website',
     url: 'https://voidcu.com/experience',
     siteName: 'Saroj Prasad Mainali',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Experience — Saroj Prasad Mainali (VoidCU)',
-    description: 'Lead Developer at Neuron Nest, CTO at Elytra Solutions, Technical Head at KS Photography. 5 years of overlapping roles.',
+    description: 'AgrimAI, Neuron Nest, AuctionMandu, GenZ Link, Kairos Technologies, Elytra Solutions, KS Photography. 5 years of overlapping roles.',
     creator: '@VoidCU',
     images: ['/assets/art/saroj-editorial.webp'],
   },
@@ -59,7 +59,25 @@ const jsonLd = [
       },
       {
         '@type': 'Occupation',
-        name: 'CTO & Co-founder',
+        name: 'Engineering Team',
+        occupationLocation: { '@type': 'City', name: 'Kathmandu' },
+        description: 'Products and client platforms at AgrimAI, including Nepal Football League and Agrim E-Sign',
+      },
+      {
+        '@type': 'Occupation',
+        name: 'Co-founder',
+        occupationLocation: { '@type': 'City', name: 'Kathmandu' },
+        description: 'Co-founder of AuctionMandu (bank-auction marketplace) and GenZ Link (local discovery app)',
+      },
+      {
+        '@type': 'Occupation',
+        name: 'Co-founder & CTO',
+        occupationLocation: { '@type': 'City', name: 'Kathmandu' },
+        description: 'Computer vision for Chitwan National Park at Kairos Technologies',
+      },
+      {
+        '@type': 'Occupation',
+        name: 'CTO',
         occupationLocation: { '@type': 'City', name: 'Kathmandu' },
         description: 'Technical leadership across 15+ client projects at Elytra Solutions',
       },

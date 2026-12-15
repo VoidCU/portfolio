@@ -20,9 +20,7 @@ export function ProjectGallery({
     .filter(
       (p) =>
         filter === "All work" ||
-        (filter === "AI & Research"
-          ? p.status === "RESEARCH"
-          : p.status !== "RESEARCH"),
+        (filter === "AI & Research" ? p.area === "ai" : p.area !== "ai"),
     )
     .slice(0, limit);
   function tilt(event: PointerEvent<HTMLElement>) {
@@ -73,7 +71,11 @@ export function ProjectGallery({
                 href={project.url ?? project.github ?? undefined}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Explore ${project.name}${project.url ? " website" : " on GitHub"}`}
+                aria-label={
+                  project.url || project.github
+                    ? `Explore ${project.name}${project.url ? " website" : " on GitHub"}`
+                    : `${project.name} (private system)`
+                }
               >
                 <div className="project-art-top">
                   <span>{project.status}</span>
@@ -211,6 +213,26 @@ function ProjectArtwork({ index }: { index: string }) {
     "05": {
       image: "audio-material",
       label: "AUDIO INTELLIGENCE / EDITORIAL ART",
+    },
+    "07": {
+      image: "orbital-himalaya",
+      label: "CONSERVATION AI / CHITWAN NATIONAL PARK",
+    },
+    "08": {
+      image: "cover-systems",
+      label: "EDUCATION SYSTEMS / SYDNEY",
+    },
+    "09": {
+      image: "cover-collaboration",
+      label: "SPORT & FANTASY / NEPAL",
+    },
+    "10": {
+      image: "cover-journey",
+      label: "TRADE FAIRS / DENMARK – NORWAY",
+    },
+    "11": {
+      image: "journal-time",
+      label: "ATTENDANCE / iOS + ANDROID",
     },
   };
   const scene = scenes[index];

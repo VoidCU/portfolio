@@ -35,13 +35,13 @@ type Project = (typeof profile.featuredProjects)[number];
 
 const STATUS_INK: Record<Project['status'], string> = {
   LIVE: 'text-accent',
-  'IN DEV': 'text-muted',
+  DEPLOYED: 'text-muted',
   RESEARCH: 'text-muted',
 };
 
 const STATUS_DOT: Record<Project['status'], string> = {
   LIVE: 'bg-accent',
-  'IN DEV': 'bg-muted',
+  DEPLOYED: 'bg-muted',
   RESEARCH: 'bg-muted',
 };
 

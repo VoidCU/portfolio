@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-export type ContourStatus = 'LIVE' | 'IN DEV' | 'RESEARCH';
+export type ContourStatus = 'LIVE' | 'IN DEV' | 'RESEARCH' | 'DEPLOYED';
 
 /**
  * Status tints. The two raw hex values below are the ONLY sanctioned hardcodes
@@ -12,6 +12,7 @@ export type ContourStatus = 'LIVE' | 'IN DEV' | 'RESEARCH';
 const TINT: Record<ContourStatus, string> = {
   LIVE: 'var(--c-accent)',
   'IN DEV': '#4FC3F7',
+  DEPLOYED: '#4FC3F7',
   RESEARCH: '#8B7CFF',
 };
 

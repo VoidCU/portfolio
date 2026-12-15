@@ -95,7 +95,7 @@ function SignalCell({
   );
 }
 
-/** All 19 clients — seeded-stagger constellation ignition, deterministic
+/** All clients (count kept at 6n+1 so the filler cell completes the grid) — seeded-stagger constellation ignition, deterministic
  *  hairline recipe (cells border-t/l, wrapper border-r/b). */
 export default function SignalGrid() {
   const fine = useFinePointer();

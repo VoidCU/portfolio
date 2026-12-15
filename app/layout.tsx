@@ -44,6 +44,11 @@ export const metadata: Metadata = {
     "freelance developer Nepal",
     "Neuron Nest",
     "Elytra Solutions",
+    "AgrimAI",
+    "AuctionMandu co-founder",
+    "GenZ Link co-founder",
+    "Kairos Technologies CTO",
+    "Chitwan National Park AI",
   ],
   authors: [{ name: "Saroj Prasad Mainali", url: "https://voidcu.com" }],
   creator: "Saroj Prasad Mainali",
@@ -86,9 +91,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   alternates: {
     canonical: "https://voidcu.com",
@@ -111,8 +121,13 @@ const jsonLd = [
     description:
       "Full-stack engineer from Kathmandu, Nepal specializing in SaaS architecture, AI/ML systems, and mobile development.",
     worksFor: [
-      { "@type": "Organization", name: "Neuron Nest", url: null },
-      { "@type": "Organization", name: "Elytra Solutions", url: null },
+      { "@type": "Organization", name: "AgrimAI", url: "https://agrimai.com.np" },
+      { "@type": "Organization", name: "Neuron Nest", url: "https://www.neuronnest.com" },
+      { "@type": "Organization", name: "AuctionMandu", url: "https://auctionmandu.com" },
+      { "@type": "Organization", name: "GenZ Link", url: "https://www.genzlinkapp.com" },
+      { "@type": "Organization", name: "Kairos Technologies" },
+      { "@type": "Organization", name: "Elytra Solutions", url: "https://elytrasolutions.com" },
+      { "@type": "Organization", name: "KS Photography Station", url: "https://ksphotographystation.com" },
     ],
     alumniOf: {
       "@type": "CollegeOrUniversity",
